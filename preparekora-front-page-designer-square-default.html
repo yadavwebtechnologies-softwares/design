@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepareKora Front Page Designer</title>
+
+<style>
+@font-face {
+  font-family: "JyotirupaLocal";
+  src: url("./Jyotirupa.ttf") format("truetype");
+  font-display: swap;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f0f1ed;
+  color:#252c27;
+}
+header{
+  padding:17px 22px;
+  background:#263a31;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+header h2{margin:0;font-size:19px}
+header span{font-size:12px;color:#d4dfd7}
+
+.app{
+  display:grid;
+  grid-template-columns:350px minmax(0,1fr);
+  gap:20px;
+  padding:20px;
+  max-width:1500px;
+  margin:auto;
+  align-items:start;
+}
+.panel,.preview-panel{
+  background:white;
+  border:1px solid #dedfd9;
+  border-radius:12px;
+  padding:18px;
+}
+.panel h3,.preview-panel h3{
+  margin:0 0 15px;
+  font-size:17px;
+}
+.group{
+  border-top:1px solid #e7e8e3;
+  padding:14px 0;
+}
+.group:first-of-type{border-top:0;padding-top:0}
+.group-title{
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
+  color:#68756c;
+  letter-spacing:.7px;
+  margin-bottom:11px;
+}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:9px 10px;
+  border:1px solid #d5d9d2;
+  border-radius:7px;
+  background:#fff;
+  color:#27332c;
+  font:inherit;
+  font-size:13px;
+}
+textarea{resize:vertical;min-height:65px}
+input[type=color]{
+  height:39px;
+  padding:3px;
+  cursor:pointer;
+}
+input[type=range]{padding:0;accent-color:#526c5b}
+input[type=file]{font-size:11px}
+.value-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  color:#68756c;
+  margin-bottom:5px;
+}
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.preview-panel{min-width:0}
+.preview-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:15px;
+}
+.preview-top h3{margin:0}
+.hint{font-size:11px;color:#788078}
+.preview-stage{
+  background:#e9ebe6;
+  border-radius:10px;
+  padding:20px;
+  overflow:auto;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:500px;
+}
+
+/* FRONT PAGE */
+.poster{
+  position:relative;
+  flex:none;
+  width:540px;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#f5f4e9;
+  color:#263b30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Jyotirupa","Noto Serif Bengali","Noto Sans Bengali",serif;
+}
+.poster-frame{
+  position:absolute;
+  top:3%;
+  bottom:3%;
+  left:10%;
+  right:10%;
+  border:5px solid #71866c;
+  border-radius:var(--border-radius, 0px);
+  pointer-events:none;
+}
+.poster-frame:after{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid rgba(113,134,108,.35);
+  border-radius:max(0px, calc(var(--border-radius, 0px) - 7px));
+}
+.watermark{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  white-space:nowrap;
+  transform:rotate(-28deg);
+  pointer-events:none;
+  user-select:none;
+  color:#71866c;
+  opacity:.09;
+  font-size:90px;
+}
+.poster-content{
+  z-index:2;
+  position:relative;
+  width:78%;
+  max-height:80%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:20px;
+  overflow:hidden;
+}
+.brand{
+  font-family:Arial,sans-serif;
+  font-weight:bold;
+  font-size:16px;
+  letter-spacing:4px;
+  color:#71866c;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+.brand-line{
+  width:75px;
+  height:3px;
+  background:#b58a51;
+  border-radius:5px;
+}
+.poster-title{
+  width:100%;
+  font-size:72px;
+  line-height:1.25;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  text-wrap:balance;
+}
+.poster-subtitle{
+  width:100%;
+  font-size:38px;
+  line-height:1.5;
+  font-weight:normal;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  text-wrap:balance;
+}
+.bottom-mark{
+  position:absolute;
+  bottom:7%;
+  left:0;
+  right:0;
+  text-align:center;
+  z-index:2;
+  font:11px Arial,sans-serif;
+  letter-spacing:3px;
+  opacity:.75;
+}
+.export-area{
+  border-top:1px solid #e7e8e3;
+  margin-top:16px;
+  padding-top:15px;
+}
+.export-button{
+  border:0;
+  padding:12px 16px;
+  width:100%;
+  background:#304c3d;
+  color:white;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+.export-button:hover{background:#213b2d}
+.export-button:disabled{opacity:.6;cursor:wait}
+.status{
+  margin-top:9px;
+  font-size:12px;
+  color:#647168;
+  text-align:center;
+}
+.small-note{
+  font-size:11px;
+  color:#788078;
+  line-height:1.5;
+  margin-top:8px;
+}
+@media(max-width:850px){
+  .app{grid-template-columns:1fr;padding:12px}
+  .panel{order:1}
+  .preview-panel{order:2}
+}
+@media(max-width:580px){
+  header{padding:14px}
+  header h2{font-size:16px}
+  header span{display:none}
+  .preview-stage{padding:12px;justify-content:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>PREPAREKORA — Front Page Designer</h2>
+  <span>Customize • Preview • Export PNG</span>
+</header>
+
+<main class="app">
+
+<section class="panel">
+  <h3>Customization Panel</h3>
+
+  <div class="group">
+    <div class="group-title">Page Content</div>
+
+    <div class="field">
+      <label>Brand / Small Heading</label>
+      <input id="brandInput" value="PREPAREKORA">
+    </div>
+
+    <div class="field">
+      <label>Main Title</label>
+      <textarea id="titleInput">গুৰুত্বপূৰ্ণ সাধাৰণ জ্ঞান</textarea>
+    </div>
+
+    <div class="field">
+      <label>Subtitle</label>
+      <textarea id="subtitleInput">প্ৰতিযোগিতামূলক পৰীক্ষাৰ বাবে বিশেষ প্ৰস্তুতি</textarea>
+    </div>
+
+    <div class="field">
+      <label>Bottom Text</label>
+      <input id="bottomInput" value="#preparekora">
+    </div>
+
+    <div class="field">
+      <label>Font Family</label>
+      <select id="fontSelect">
+        <option value='"JyotirupaLocal","Jyotirupa","Noto Serif Bengali","Noto Sans Bengali",serif' selected>Assamese / Jyotirupa (Local)</option>
+        <option value='"Noto Serif Bengali",serif'>Noto Serif Bengali</option>
+        <option value='"Noto Sans Bengali",sans-serif'>Noto Sans Bengali</option>
+        <option value='"Times New Roman",serif'>Times New Roman</option>
+        <option value='Georgia,serif'>Georgia</option>
+        <option value='Arial,sans-serif'>Arial</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Upload Custom Font (.ttf / .otf / .woff)</label>
+      <input type="file" id="fontUpload" accept=".ttf,.otf,.woff,.woff2">
+      <div class="small-note">Upload Jyotirupa or another font installed on your device.</div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">Page Colours</div>
+    <div class="two">
+      <div class="field"><label>Background Colour</label><input type="color" id="bgColor" value="#f5f4e9"></div>
+      <div class="field"><label>Border Colour</label><input type="color" id="borderColor" value="#71866c"></div>
+      <div class="field"><label>Font Colour</label><input type="color" id="fontColor" value="#263b30"></div>
+      <div class="field"><label>Accent Colour</label><input type="color" id="accentColor" value="#b58a51"></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">Text Size</div>
+    <div class="field">
+      <div class="value-row"><label for="titleSize">Main Title Size</label><span id="titleSizeValue">72px</span></div>
+      <input type="range" id="titleSize" min="30" max="110" value="72">
+    </div>
+    <div class="field">
+      <div class="value-row"><label for="subtitleSize">Subtitle Size</label><span id="subtitleSizeValue">38px</span></div>
+      <input type="range" id="subtitleSize" min="16" max="70" value="38">
+    </div>
+    <div class="field">
+      <div class="value-row"><label for="brandSize">Brand Size</label><span id="brandSizeValue">16px</span></div>
+      <input type="range" id="brandSize" min="9" max="36" value="16">
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">Border Customization</div>
+    <div class="field">
+      <div class="value-row"><label for="borderWidth">Border Thickness</label><span id="borderWidthValue">5px</span></div>
+      <input type="range" id="borderWidth" min="1" max="20" value="5">
+    </div>
+    <div class="field">
+      <div class="value-row"><label for="borderRadius">Border Corner Radius</label><span id="borderRadiusValue">0px</span></div>
+      <input type="range" id="borderRadius" min="0" max="100" value="0">
+    </div>
+    <div class="two">
+      <div class="field">
+        <div class="value-row"><label for="verticalInset">Top / Bottom Inset</label><span id="verticalInsetValue">3%</span></div>
+        <input type="range" id="verticalInset" min="1" max="12" value="3">
+      </div>
+      <div class="field">
+        <div class="value-row"><label for="horizontalInset">Left / Right Inset</label><span id="horizontalInsetValue">10%</span></div>
+        <input type="range" id="horizontalInset" min="3" max="20" value="10">
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">Watermark Customization</div>
+    <div class="field"><label>Watermark Text</label><input id="watermarkInput" value="PREPAREKORA"></div>
+    <div class="field">
+      <div class="value-row"><label for="watermarkSize">Watermark Size</label><span id="watermarkSizeValue">90px</span></div>
+      <input type="range" id="watermarkSize" min="30" max="180" value="90">
+    </div>
+    <div class="field">
+      <div class="value-row"><label for="watermarkOpacity">Watermark Opacity</label><span id="watermarkOpacityValue">9%</span></div>
+      <input type="range" id="watermarkOpacity" min="1" max="30" value="9">
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">Layout Customization</div>
+    <div class="field">
+      <label>Page Ratio</label>
+      <select id="pageRatio">
+        <option value="1/1" selected>1:1 — Square (Default)</option>
+        <option value="4/5">4:5 — Portrait</option>
+        <option value="3/4">3:4 — Portrait</option>
+        <option value="9/16">9:16 — Story</option>
+        <option value="210/297">A4 Portrait</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Content Alignment</label>
+      <select id="alignment">
+        <option value="center">Center</option>
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+      </select>
+    </div>
+    <div class="field">
+      <div class="value-row"><label for="contentGap">Spacing Between Elements</label><span id="contentGapValue">20px</span></div>
+      <input type="range" id="contentGap" min="5" max="60" value="20">
+    </div>
+  </div>
+
+  <button class="export-button" id="resetButton" type="button" style="background:#777f77;margin-top:5px">
+    Reset Default Settings
+  </button>
+</section>
+
+<section class="preview-panel">
+  <div class="preview-top">
+    <h3>Live Preview</h3>
+    <span class="hint">Changes appear automatically</span>
+  </div>
+
+  <div class="preview-stage">
+    <div class="poster" id="poster">
+      <div class="poster-frame" id="posterFrame"></div>
+      <div class="watermark" id="watermark">PREPAREKORA</div>
+      <div class="poster-content" id="posterContent">
+        <div class="brand" id="brand">PREPAREKORA</div>
+        <div class="brand-line" id="brandLine"></div>
+        <div class="poster-title" id="posterTitle">গুৰুত্বপূৰ্ণ সাধাৰণ জ্ঞান</div>
+        <div class="poster-subtitle" id="posterSubtitle">প্ৰতিযোগিতামূলক পৰীক্ষাৰ বাবে বিশেষ প্ৰস্তুতি</div>
+      </div>
+      <div class="bottom-mark" id="bottomMark">#preparekora</div>
+    </div>
+  </div>
+
+  <div class="export-area">
+    <div class="group-title">PNG Export Settings</div>
+    <div class="field">
+      <label>Export Quality</label>
+      <select id="exportScale">
+        <option value="2">2× — Standard</option>
+        <option value="4">4× — High Quality</option>
+        <option value="6">6× — Very High Quality</option>
+        <option value="8" selected>8× — Ultra High Quality</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>PNG File Name</label>
+      <input id="fileName" value="preparekora-front-page">
+    </div>
+    <button class="export-button" id="exportButton" type="button">Export Highest Quality PNG</button>
+    <div class="status" id="status">Ready to export.</div>
+    <div class="small-note">
+      PNG is exported as a lossless image. 8× creates a large image;
+      it may require more memory on mobile devices.
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const controls = [
+  "brandInput","titleInput","subtitleInput","bottomInput",
+  "fontSelect","bgColor","borderColor","fontColor","accentColor",
+  "titleSize","subtitleSize","brandSize","borderWidth","borderRadius",
+  "verticalInset","horizontalInset","watermarkInput",
+  "watermarkSize","watermarkOpacity","pageRatio",
+  "alignment","contentGap"
+];
+
+const poster = $("poster");
+let customFontFamily = null;
+
+function value(id){ return $(id).value; }
+function setText(id,text){ $(id).textContent = text; }
+
+function updatePreview(){
+  setText("brand",value("brandInput"));
+  setText("posterTitle",value("titleInput"));
+  setText("posterSubtitle",value("subtitleInput"));
+  setText("bottomMark",value("bottomInput"));
+  setText("watermark",value("watermarkInput"));
+
+  poster.style.backgroundColor = value("bgColor");
+  poster.style.color = value("fontColor");
+  $("posterFrame").style.borderColor = value("borderColor");
+  $("posterFrame").style.borderWidth = value("borderWidth")+"px";
+  $("posterFrame").style.setProperty("--border-radius", value("borderRadius")+"px");
+  $("brand").style.color = value("accentColor");
+  $("brandLine").style.backgroundColor = value("accentColor");
+  $("watermark").style.color = value("borderColor");
+
+  $("posterTitle").style.fontSize = value("titleSize")+"px";
+  $("posterSubtitle").style.fontSize = value("subtitleSize")+"px";
+  $("brand").style.fontSize = value("brandSize")+"px";
+  $("watermark").style.fontSize = value("watermarkSize")+"px";
+  $("watermark").style.opacity = Number(value("watermarkOpacity"))/100;
+
+  $("posterFrame").style.top = value("verticalInset")+"%";
+  $("posterFrame").style.bottom = value("verticalInset")+"%";
+  $("posterFrame").style.left = value("horizontalInset")+"%";
+  $("posterFrame").style.right = value("horizontalInset")+"%";
+
+  poster.style.aspectRatio = value("pageRatio");
+
+  $("posterContent").style.textAlign = value("alignment");
+  $("posterContent").style.alignItems =
+    value("alignment") === "left" ? "flex-start" :
+    value("alignment") === "right" ? "flex-end" : "center";
+  $("posterContent").style.gap = value("contentGap")+"px";
+  $("posterTitle").style.textAlign = value("alignment");
+  $("posterSubtitle").style.textAlign = value("alignment");
+  $("brand").style.textAlign = value("alignment");
+
+  const family = customFontFamily || value("fontSelect");
+  poster.style.fontFamily = family;
+  $("posterTitle").style.fontFamily = family;
+  $("posterSubtitle").style.fontFamily = family;
+
+  const output = {
+    titleSize:"px",subtitleSize:"px",brandSize:"px",borderWidth:"px",borderRadius:"px",
+    verticalInset:"%",horizontalInset:"%",watermarkSize:"px",
+    watermarkOpacity:"%",contentGap:"px"
+  };
+  Object.keys(output).forEach(id=>setText(id+"Value",value(id)+output[id]));
+}
+
+controls.forEach(id=>{
+  $(id).addEventListener("input",updatePreview);
+  $(id).addEventListener("change",updatePreview);
+});
+
+$("fontUpload").addEventListener("change",async function(){
+  const file = this.files[0];
+  if(!file) return;
+  try{
+    const fontName = "PrepareKoraCustomFont";
+    const fontFace = new FontFace(fontName,`url(${URL.createObjectURL(file)})`);
+    await fontFace.load();
+    document.fonts.add(fontFace);
+    customFontFamily = `"${fontName}", serif`;
+    updatePreview();
+    $("status").textContent = "Custom font loaded successfully.";
+  }catch(error){
+    alert("Could not load this font. Please choose a valid TTF, OTF or WOFF file.");
+  }
+});
+
+$("resetButton").addEventListener("click",()=>{
+  const defaults = {
+    brandInput:"PREPAREKORA",
+    titleInput:"গুৰুত্বপূৰ্ণ সাধাৰণ জ্ঞান",
+    subtitleInput:"প্ৰতিযোগিতামূলক পৰীক্ষাৰ বাবে বিশেষ প্ৰস্তুতি",
+    bottomInput:"#preparekora",
+    fontSelect:'"JyotirupaLocal","Jyotirupa","Noto Serif Bengali","Noto Sans Bengali",serif',
+    bgColor:"#f5f4e9",borderColor:"#71866c",fontColor:"#263b30",accentColor:"#b58a51",
+    titleSize:72,subtitleSize:38,brandSize:16,borderWidth:5,borderRadius:0,
+    verticalInset:3,horizontalInset:10,watermarkInput:"PREPAREKORA",
+    watermarkSize:90,watermarkOpacity:9,pageRatio:"1/1",
+    alignment:"center",contentGap:20
+  };
+  customFontFamily = null;
+  Object.entries(defaults).forEach(([id,val])=>$(id).value = val);
+  $("fontUpload").value = "";
+  updatePreview();
+  $("status").textContent = "Default settings restored.";
+});
+
+$("exportButton").addEventListener("click",async()=>{
+  const button = $("exportButton");
+  const status = $("status");
+
+  if(typeof html2canvas === "undefined"){
+    alert("PNG export library could not load. Connect to the internet and reload this page.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Preparing PNG...";
+  status.textContent = "Rendering high-resolution image...";
+
+  try{
+    await document.fonts.ready;
+    const scale = Number(value("exportScale"));
+    const canvas = await html2canvas(poster,{
+      scale:scale,backgroundColor:null,useCORS:true,allowTaint:false,
+      logging:false,scrollX:0,scrollY:0
+    });
+
+    const fileName = (value("fileName").trim() || "preparekora-front-page")
+      .replace(/[\\/:*?"<>|]/g,"-");
+
+    canvas.toBlob(blob=>{
+      if(!blob){
+        status.textContent = "PNG creation failed. Try a lower export scale.";
+        button.disabled = false;
+        button.textContent = "Export Highest Quality PNG";
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName+".png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),3000);
+
+      status.textContent = `Export complete: ${canvas.width} × ${canvas.height} pixels.`;
+      button.disabled = false;
+      button.textContent = "Export Highest Quality PNG";
+    },"image/png");
+  }catch(error){
+    console.error(error);
+    status.textContent = "Export failed. Try 4× or 6× quality if your device has limited memory.";
+    button.disabled = false;
+    button.textContent = "Export Highest Quality PNG";
+  }
+});
+
+updatePreview();
+</script>
+</body>
+</html>
